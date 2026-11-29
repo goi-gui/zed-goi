@@ -24,4 +24,4 @@ languages = ["Goi"]
 [grammars.goi]
 repository = "https://github.com/goi-gui/zed-goi"
 path = "tree-sitter-goi"
-rev = "5dffb7f"
+rev = "9b7fb5c820a0967599d255c3caff9d35ea4183da"
