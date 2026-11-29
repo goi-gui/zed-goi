@@ -839,6 +839,10 @@
           "named": true
         },
         {
+          "type": "null",
+          "named": true
+        },
+        {
           "type": "number",
           "named": true
         },
@@ -999,7 +1003,7 @@
     "named": true,
     "fields": {
       "member": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
@@ -1853,6 +1857,10 @@
   {
     "type": "none",
     "named": false
+  },
+  {
+    "type": "null",
+    "named": true
   },
   {
     "type": "number",

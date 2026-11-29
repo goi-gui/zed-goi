@@ -125,7 +125,7 @@
   object: (identifier) @namespace
   "." @punctuation.delimiter
   member: (identifier) @property
-  (#match? @namespace "^(props|bridge|data|app|window)$"))
+  (#match? @namespace "^(props|bridge|data|app|window|parent)$"))
 
 ;; A colour role after theme. or customColor. reads as a constant, like a bare
 ;; role does.
@@ -189,3 +189,11 @@
   ";"
   ":"
 ] @punctuation.delimiter
+
+;; parent.parent.width — every step is the same keyword.
+((reference
+  member: (identifier) @variable.builtin)
+  (#eq? @variable.builtin "parent"))
+
+;; nil is a word, not an identifier.
+(null) @constant.builtin

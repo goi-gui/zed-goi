@@ -447,6 +447,7 @@ module.exports = grammar({
       $.duration,
       $.number,
       $.boolean,
+      $.null,
       $.color,
       $.handler_call,
       $.reference,
@@ -499,11 +500,10 @@ module.exports = grammar({
       ')',
     )),
 
-    // side.width, app.dark, window.width, props.title
+    // side.width, app.dark, parent.parent.width, bridge.device.Name
     reference: $ => prec(1, seq(
       field('object', $.identifier),
-      '.',
-      field('member', $.identifier),
+      repeat1(seq('.', field('member', $.identifier))),
     )),
 
     // { base: 16, md: 24 }
@@ -634,6 +634,9 @@ module.exports = grammar({
     },
 
     boolean: _ => choice('true', 'false'),
+
+    // `nil` clears an inherited side or a size. It is a word, not an identifier.
+    null: _ => 'nil',
 
     // #rgb, #rrggbb, #rrggbbaa
     color: _ => token(seq(

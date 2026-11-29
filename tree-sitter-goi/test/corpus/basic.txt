@@ -686,3 +686,56 @@ Window {
                                                 (identifier)))))))))))))))))))))))
     (slot
       (identifier))))
+
+==================
+Parent chains and nil
+==================
+
+Window {
+	Column {
+		Icon {
+			width: parent.parent.width / 2
+			marginTop: nil
+		}
+	}
+}
+
+---
+
+(source_file
+  root: (element
+    name: (element_name)
+    (element
+      name: (element_name)
+      (element
+        name: (element_name)
+        (property
+          name: (identifier)
+          value: (value
+            condition: (or_expression
+              (and_expression
+                (equality_expression
+                  (comparison_expression
+                    (sum_expression
+                      (term_expression
+                        (unary_expression
+                          (primary
+                            (reference
+                              object: (identifier)
+                              member: (identifier)
+                              member: (identifier))))
+                        (unary_expression
+                          (primary
+                            (number)))))))))))
+        (property
+          name: (identifier)
+          value: (value
+            condition: (or_expression
+              (and_expression
+                (equality_expression
+                  (comparison_expression
+                    (sum_expression
+                      (term_expression
+                        (unary_expression
+                          (primary
+                            (null)))))))))))))))

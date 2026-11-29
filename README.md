@@ -14,7 +14,9 @@ Using VS Code or VSCodium? Install the [goi extension](https://marketplace.visua
 | Indent after `{` | `languages/goi/indents.scm` |
 | Outline panel (Window › Column › Card › …) | `languages/goi/outline.scm` |
 | Language name, `.goi` suffix, `//` comments | `languages/goi/config.toml` |
-| Diagnostics, completion, hover, go-to-definition | `cmd/goipls` |
+| Diagnostics, completion, hover, go-to-definition, find references, rename, document highlight | `cmd/goipls` |
+| `parent` hover and definition, `nil` and parent-chain highlighting | `cmd/goipls` + `languages/goi/highlights.scm` |
+| Import links that open the fragment | `cmd/goipls` document links |
 | Icon name completion (Material Symbols) | `cmd/goipls` + `internal/text` |
 | `app.` / `window.` global completion | `cmd/goipls` |
 | Auto-import a sibling fragment | `cmd/goipls` completion + quick fix |
@@ -31,11 +33,17 @@ framework resolves rather than variables. A `bridge` block reads as Go fields:
 an event property (`onClick: bridge.OnOpen(row.ID)`) as a handler call. Row
 types declared with `type` read as types too, and a fragment's
 `props { Title string }` block reads as its inputs. `if`, `else`, `for`,
-`range`, `switch`, `case`, `default`, `continue` and `break` are keywords, and `formatf`, `t`, `len`,
-`cap`, `min` and `max` are builtins. A `!"…"!` block string is one token, so the
+`range`, `switch`, `case`, `default`, `continue` and `break` are keywords; `nil`
+is the null literal that clears an inherited side or a size, and `parent` in a
+value is the enclosing element, shown as a namespace step. `formatf`, `t`,
+`len`, `cap`, `min` and `max` are builtins. A `!"…"!` block string is one token, so the
 document inside it is never read as code; a list (`[12, 18, 9]`), a
 `responsive { … }`, `state { … }` or `conditional { … }` block and a `rotate:` angle with its
 unit (`45deg`, `z 90deg`) each read as their own form.
+
+Hover explains a `parent` step too, `F12` lands on the element or the property
+it reads, and an id can be found, renamed or highlighted across the open file.
+An import path is a document link.
 
 The language server is the same parser and schema the runtime uses, so a design
 that draws also type-checks: diagnostics land on the property they blame, even
