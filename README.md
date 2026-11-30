@@ -16,6 +16,8 @@ Using VS Code or VSCodium? Install the [goi extension](https://marketplace.visua
 | Language name, `.goi` suffix, `//` comments | `languages/goi/config.toml` |
 | Diagnostics, completion, hover, go-to-definition, find references, rename, document highlight | `cmd/goipls` |
 | `parent` hover and definition, `nil` and parent-chain highlighting | `cmd/goipls` + `languages/goi/highlights.scm` |
+| Element state reads (`parent.state.hover`, `id.state.focus`) | `cmd/goipls` + `languages/goi/highlights.scm` |
+| `focusable` on any element, group focus with `parent.state.focus` | `cmd/goipls` |
 | Import links that open the fragment | `cmd/goipls` document links |
 | Icon name completion (Material Symbols) | `cmd/goipls` + `internal/text` |
 | `app.` / `window.` global completion | `cmd/goipls` |
@@ -26,9 +28,13 @@ Using VS Code or VSCodium? Install the [goi extension](https://marketplace.visua
 
 An import may name its alias first (`import Sidebar "./Sidebar.goi"`) or leave
 it to the file (`import "goi://ui/Sidebar.goi"`), element
-names read as types, property names as fields, and value identifiers
-(`filled`, `primary`, `dark_mode`) as constants, because those are names the
-framework resolves rather than variables. A `bridge` block reads as Go fields:
+names read as types, property names as fields, and value identifiers as
+constants when they are enum words or colour roles (`filled`, `theme.primary`,
+`dark_mode`). A bare name in a string property is a setup or loop variable, not
+text: write the string in quotes (`text: "Kaan"`), and `F12` jumps to the
+variable. `parent.state.hover` reads another element's interaction state as a
+bool, and `focusable: true` puts any element in the Tab order so its children
+can follow `parent.state.focus`. A `bridge` block reads as Go fields:
 `OnOpen func(id string)` as a function, `Count int` as a field with a type, and
 an event property (`onClick: bridge.OnOpen(row.ID)`) as a handler call. Row
 types declared with `type` read as types too, and a fragment's
