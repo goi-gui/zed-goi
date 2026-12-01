@@ -14,12 +14,12 @@
 (switch_block
   "switch" @name) @item
 
-;; The declarations a file makes: rows and handlers.
-(bridge_block
-  ["bridge" "data"] @name
+;; The declarations a file makes: stores and row types.
+(store_block
+  name: (identifier) @name
   (declaration name: (identifier) @name) @item) @item
 
-(data_shape
+(type_block
   name: (identifier) @name) @item
 
 ;; A fragment's declared inputs and the app values a design reads.

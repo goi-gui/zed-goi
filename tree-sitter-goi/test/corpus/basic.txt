@@ -345,7 +345,7 @@ props {
 	OnOpen func(id string)
 }
 
-type ticket {
+type ticket struct {
 	Title string
 	Count int
 }
@@ -388,7 +388,7 @@ Column {
             type: (type
               (type_name
                 (identifier))))))))
-  (data_shape
+  (type_block
     name: (identifier)
     (declaration
       name: (identifier)

@@ -68,21 +68,6 @@
     "fields": {}
   },
   {
-    "type": "bridge_block",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "declaration",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "builtin_call",
     "named": true,
     "fields": {
@@ -217,32 +202,6 @@
     "type": "continue_statement",
     "named": true,
     "fields": {}
-  },
-  {
-    "type": "data_shape",
-    "named": true,
-    "fields": {
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "declaration",
-          "named": true
-        }
-      ]
-    }
   },
   {
     "type": "declaration",
@@ -1286,7 +1245,7 @@
     "fields": {
       "root": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "element",
@@ -1300,14 +1259,6 @@
       "required": false,
       "types": [
         {
-          "type": "bridge_block",
-          "named": true
-        },
-        {
-          "type": "data_shape",
-          "named": true
-        },
-        {
           "type": "import_statement",
           "named": true
         },
@@ -1317,6 +1268,40 @@
         },
         {
           "type": "setup_block",
+          "named": true
+        },
+        {
+          "type": "store_block",
+          "named": true
+        },
+        {
+          "type": "type_block",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "store_block",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "declaration",
           "named": true
         }
       ]
@@ -1500,6 +1485,32 @@
         },
         {
           "type": "type_name",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "type_block",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "declaration",
           "named": true
         }
       ]
@@ -1698,10 +1709,6 @@
     "named": false
   },
   {
-    "type": "bridge",
-    "named": false
-  },
-  {
     "type": "builtin_name",
     "named": true
   },
@@ -1736,10 +1743,6 @@
   },
   {
     "type": "crossfade",
-    "named": false
-  },
-  {
-    "type": "data",
     "named": false
   },
   {
@@ -1912,6 +1915,14 @@
   },
   {
     "type": "state",
+    "named": false
+  },
+  {
+    "type": "store",
+    "named": false
+  },
+  {
+    "type": "struct",
     "named": false
   },
   {

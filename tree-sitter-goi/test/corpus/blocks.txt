@@ -104,7 +104,7 @@ Range loops
 
 Window {
 	Column {
-		for i, row := range bridge.rows {
+		for i, row := range store.App.rows {
 			Text { text: formatf("%d %s", i, row.title) }
 		}
 		for _, row := range props.Rows {
@@ -137,6 +137,7 @@ Window {
                         (primary
                           (reference
                             object: (identifier)
+                            member: (identifier)
                             member: (identifier)))))))))))
         body: (block_body
           (element
@@ -246,23 +247,23 @@ Window {
                                 (string)))))))))))))))))
 
 ==================
-Bridge declarations and handler calls
+Store declarations and handler calls
 ==================
 
-bridge {
+store App {
 	Rows   []post
 	OnOpen func(id string, count uint)
 }
 
-type post {
+type post struct {
 	id    string
 	title string
 }
 
 Window {
 	Column {
-		for _, post := range bridge.Rows {
-			Button { label: post.title onClick: bridge.OnOpen(post.id, event) }
+		for _, post := range store.App.Rows {
+			Button { label: post.title onClick: store.App.OnOpen(post.id, event) }
 		}
 	}
 }
@@ -270,7 +271,8 @@ Window {
 ---
 
 (source_file
-  (bridge_block
+  (store_block
+    name: (identifier)
     (declaration
       name: (identifier)
       type: (type
@@ -292,7 +294,7 @@ Window {
             type: (type
               (type_name
                 (identifier))))))))
-  (data_shape
+  (type_block
     name: (identifier)
     (declaration
       name: (identifier)
@@ -322,6 +324,7 @@ Window {
                         (primary
                           (reference
                             object: (identifier)
+                            member: (identifier)
                             member: (identifier)))))))))))
         body: (block_body
           (element
@@ -354,6 +357,7 @@ Window {
                                 (handler_call
                                   function: (reference
                                     object: (identifier)
+                                    member: (identifier)
                                     member: (identifier))
                                   (value
                                     condition: (or_expression

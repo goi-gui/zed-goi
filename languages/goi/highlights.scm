@@ -17,7 +17,7 @@
 (number) @number
 (boolean) @boolean
 
-["import" "props" "bridge" "data" "type" "setup" "func" "if" "else" "for" "range" "switch" "case" "default" "continue" "break" "responsive" "conditional" "state" "none"] @keyword
+["import" "props" "store" "type" "struct" "setup" "func" "if" "else" "for" "range" "switch" "case" "default" "continue" "break" "responsive" "conditional" "state" "none"] @keyword
 
 ;; shadow: 2 2 5 primary, 0 4 12 #000000 inset — the insets keyword and a role
 ;; colour, which reads as a constant like every other role name.
@@ -59,7 +59,7 @@
   "$" @punctuation.special
   name: (identifier) @keyword)
 
-;; The loop variables of `for i, row := range bridge.rows`.
+;; The loop variables of `for i, row := range store.Auth.rows`.
 (for_block
   key: (identifier) @variable)
 
@@ -67,7 +67,10 @@
   value: (identifier) @variable)
 
 ;; A declared row type reads as a type.
-(data_shape
+(type_block
+  name: (identifier) @type)
+
+(store_block
   name: (identifier) @type)
 
 ;; A handler declaration reads as a function, its parameters as parameters.
@@ -120,12 +123,12 @@
   "." @punctuation.delimiter
   member: (identifier) @property)
 
-;; props.title, bridge.rows, app.dark and window.width read a namespace.
+;; props.title, store.Auth.rows, app.dark and window.width read a namespace.
 (reference
   object: (identifier) @namespace
   "." @punctuation.delimiter
   member: (identifier) @property
-  (#match? @namespace "^(props|bridge|data|app|window|parent)$"))
+  (#match? @namespace "^(props|store|app|window|parent)$"))
 
 ;; A colour role after theme. or customColor. reads as a constant, like a bare
 ;; role does.
@@ -135,7 +138,7 @@
   member: (identifier) @constant
   (#match? @namespace "^(theme|customColor)$"))
 
-;; bridge.onOpen(post.id): the handler it calls. A node method is a variable
+;; store.Auth.onOpen(post.id): the handler it calls. A node method is a variable
 ;; with a method, not a namespace.
 (handler_call
   function: (reference
@@ -146,7 +149,7 @@
   function: (reference
     object: (identifier) @namespace
     member: (identifier) @function.method)
-  (#match? @namespace "^(bridge|data)$"))
+  (#match? @namespace "^store$"))
 
 ;; Enum and colour-role names: `filled`, `primary`, `dark_mode`.
 (primary

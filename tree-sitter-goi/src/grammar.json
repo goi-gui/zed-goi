@@ -21,11 +21,11 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "bridge_block"
+                "name": "store_block"
               },
               {
                 "type": "SYMBOL",
-                "name": "data_shape"
+                "name": "type_block"
               },
               {
                 "type": "SYMBOL",
@@ -35,30 +35,37 @@
           }
         },
         {
-          "type": "FIELD",
-          "name": "root",
-          "content": {
-            "type": "SYMBOL",
-            "name": "element"
-          }
-        }
-      ]
-    },
-    "bridge_block": {
-      "type": "SEQ",
-      "members": [
-        {
           "type": "CHOICE",
           "members": [
             {
-              "type": "STRING",
-              "value": "bridge"
+              "type": "FIELD",
+              "name": "root",
+              "content": {
+                "type": "SYMBOL",
+                "name": "element"
+              }
             },
             {
-              "type": "STRING",
-              "value": "data"
+              "type": "BLANK"
             }
           ]
+        }
+      ]
+    },
+    "store_block": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "store"
+        },
+        {
+          "type": "FIELD",
+          "name": "name",
+          "content": {
+            "type": "SYMBOL",
+            "name": "identifier"
+          }
         },
         {
           "type": "STRING",
@@ -77,21 +84,12 @@
         }
       ]
     },
-    "data_shape": {
+    "type_block": {
       "type": "SEQ",
       "members": [
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "type"
-            },
-            {
-              "type": "STRING",
-              "value": "data"
-            }
-          ]
+          "type": "STRING",
+          "value": "type"
         },
         {
           "type": "FIELD",
@@ -100,6 +98,10 @@
             "type": "SYMBOL",
             "name": "identifier"
           }
+        },
+        {
+          "type": "STRING",
+          "value": "struct"
         },
         {
           "type": "STRING",

@@ -34,10 +34,10 @@ constants when they are enum words or colour roles (`filled`, `theme.primary`,
 text: write the string in quotes (`text: "Kaan"`), and `F12` jumps to the
 variable. `parent.state.hover` reads another element's interaction state as a
 bool, and `focusable: true` puts any element in the Tab order so its children
-can follow `parent.state.focus`. A `bridge` block reads as Go fields:
+can follow `parent.state.focus`. A `store` block reads as named fields:
 `OnOpen func(id string)` as a function, `Count int` as a field with a type, and
-an event property (`onClick: bridge.OnOpen(row.ID)`) as a handler call. Row
-types declared with `type` read as types too, and a fragment's
+an event property (`onClick: store.Auth.OnOpen(row.ID)`) as a handler call. Row
+types declared with `type Name struct` read as types too, and a fragment's
 `props { Title string }` block reads as its inputs. `if`, `else`, `for`,
 `range`, `switch`, `case`, `default`, `continue` and `break` are keywords; `nil`
 is the null literal that clears an inherited side or a size, and `parent` in a
@@ -61,7 +61,7 @@ which of the two a word is instead of calling an unknown one an error. Hover on 
 `Window` property explains the native window too: the size limits, and what
 `disableResize` and `fullscreen` do at runtime. An `icon`/`trailingIcon`/`iconOn`/`iconOff` value completes to the
 names the embedded Material Symbols font actually has, read out of the woff, so
-the list cannot drift from what draws. `bridge.` and `props.` complete the
+the list cannot drift from what draws. `store.` and `props.` complete the
 declarations the file makes with their Go type, a declaration's type position
 completes Go's primitives and the declared types, an event property offers the
 handler calls it can use, a value position offers the Go builtins (`formatf`,

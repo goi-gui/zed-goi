@@ -32,27 +32,27 @@ module.exports = grammar({
       repeat(choice(
         $.import_statement,
         $.props_block,
-        $.bridge_block,
-        $.data_shape,
+        $.store_block,
+        $.type_block,
         $.setup_block,
       )),
-      field('root', $.element),
+      optional(field('root', $.element)),
     ),
 
-    // bridge { Loading bool, Tickets []ticket, OnOpen func(id string) }
-    // `data { ... }` is the original spelling and parses alike.
-    bridge_block: $ => seq(
-      choice('bridge', 'data'),
+    // store Auth { Username string, OnOpen func(id string) }
+    store_block: $ => seq(
+      'store',
+      field('name', $.identifier),
       '{',
       repeat($._decl),
       '}',
     ),
 
-    // type ticket { Title string }
-    // `data ticket { ... }` is the original spelling.
-    data_shape: $ => seq(
-      choice('type', 'data'),
+    // type Ticket struct { Title string }
+    type_block: $ => seq(
+      'type',
       field('name', $.identifier),
+      'struct',
       '{',
       repeat($._decl),
       '}',
@@ -205,7 +205,7 @@ module.exports = grammar({
       optional(seq('else', field('body', $.block_body))),
     ),
 
-    // for i, row := range bridge.rows { … }
+    // for i, row := range store.Auth.rows { … }
     for_block: $ => seq(
       'for',
       optional(seq(
@@ -223,7 +223,7 @@ module.exports = grammar({
 
     break_statement: $ => seq('break', optional(';')),
 
-    // switch bridge.job { case "swe", "eee": … default: … }
+    // switch store.Auth.job { case "swe", "eee": … default: … }
     switch_block: $ => seq(
       'switch',
       field('subject', $.value),
@@ -488,7 +488,7 @@ module.exports = grammar({
       ')',
     ),
 
-    // bridge.onOpen(post.id), the value of an event property.
+    // store.Auth.onOpen(post.id), the value of an event property.
     handler_call: $ => prec(2, seq(
       field('function', $.reference),
       '(',
@@ -500,7 +500,7 @@ module.exports = grammar({
       ')',
     )),
 
-    // side.width, app.dark, parent.parent.width, bridge.device.Name
+    // side.width, app.dark, parent.parent.width, store.Auth.device.Name
     reference: $ => prec(1, seq(
       field('object', $.identifier),
       repeat1(seq('.', field('member', $.identifier))),
@@ -552,7 +552,7 @@ module.exports = grammar({
       ']',
     ),
 
-    // responsive { base: 8, md: 16 }, conditional { bridge.wide: 20 default: 10 }
+    // responsive { base: 8, md: 16 }, conditional { store.Auth.wide: 20 default: 10 }
     // and state { hover: #ff0000 }. Any entry value may be another modifier, so
     // the three forms nest.
     modifier: $ => choice(
@@ -590,7 +590,7 @@ module.exports = grammar({
       ),
     ),
 
-    // The condition leads: `bridge.wide: 20 default: 10`. A default entry has
+    // The condition leads: `store.Auth.wide: 20 default: 10`. A default entry has
     // no condition and is the fallback. A ternary in the condition would make
     // the entry's own colon ambiguous, so a condition is the logical and
     // comparison expression grammar, not the full ternary value.

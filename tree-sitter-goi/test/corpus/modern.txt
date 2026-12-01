@@ -138,8 +138,8 @@ Window {
 			md: 16
 		}
 		background: conditional {
-			bridge.wide: "#00ff0033"
-			!bridge.wide: 4
+			store.App.wide: "#00ff0033"
+			!store.App.wide: 4
 			default: 8
 		}
 		borderColor: state {
@@ -215,6 +215,7 @@ Window {
                                             (primary
                                               (reference
                                                 (identifier)
+                                                (identifier)
                                                 (identifier))))))))))
                               (value
                                 (or_expression
@@ -237,6 +238,7 @@ Window {
                                             (unary_expression
                                               (primary
                                                 (reference
+                                                  (identifier)
                                                   (identifier)
                                                   (identifier)))))))))))
                               (value
