@@ -73,6 +73,10 @@
 (store_block
   name: (identifier) @type)
 
+;; func(value string) { … } — an inline event handler.
+(func_literal
+  "func" @keyword.function)
+
 ;; A handler declaration reads as a function, its parameters as parameters.
 (func_parameter
   name: (identifier) @variable.parameter)

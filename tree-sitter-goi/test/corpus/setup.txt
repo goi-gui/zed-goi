@@ -37,3 +37,36 @@ Window { Text { text: greet() } }
                         (primary
                           (setup_call
                             (identifier)))))))))))))))
+
+==================
+Inline function value
+==================
+
+Window { Button { onClick: func(value string) { store.App.save(value) } } }
+
+---
+
+(source_file
+  (element
+    (element_name)
+    (element
+      (element_name)
+      (property
+        (identifier)
+        (value
+          (or_expression
+            (and_expression
+              (equality_expression
+                (comparison_expression
+                  (sum_expression
+                    (term_expression
+                      (unary_expression
+                        (primary
+                          (func_literal
+                            (func_parameter
+                              (identifier)
+                              (type
+                                (type_name
+                                  (identifier))))
+                            (go_content
+                              (go_token))))))))))))))))

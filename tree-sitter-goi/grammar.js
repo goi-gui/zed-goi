@@ -105,6 +105,23 @@ module.exports = grammar({
       field('type', $.type),
     ),
 
+    // func(value string) { store.Auth.save(value) } — an inline handler.
+    // The signature is .goi, the body is Go source kept balanced like setup.
+    func_literal: $ => seq(
+      'func',
+      '(',
+      optional(seq(
+        $.func_parameter,
+        repeat(seq(',', $.func_parameter)),
+        optional(','),
+      )),
+      ')',
+      optional(field('result', $.type)),
+      '{',
+      optional(field('body', $.go_content)),
+      '}',
+    ),
+
     // setup { var name = "Kaan"; func greet() string { ... } }
     // The body is Go source. It is parsed as balanced text here; the editor
     // injects the Go grammar over `go_content` for highlighting.
@@ -441,6 +458,7 @@ module.exports = grammar({
       $.gradient,
       $.list,
       $.modifier,
+      $.func_literal,
       $.builtin_call,
       $.setup_call,
       $.percentage,

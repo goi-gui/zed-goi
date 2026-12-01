@@ -423,6 +423,42 @@
     }
   },
   {
+    "type": "func_literal",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "go_content",
+            "named": true
+          }
+        ]
+      },
+      "result": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "func_parameter",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "func_parameter",
     "named": true,
     "fields": {
@@ -771,6 +807,10 @@
         },
         {
           "type": "duration",
+          "named": true
+        },
+        {
+          "type": "func_literal",
           "named": true
         },
         {
