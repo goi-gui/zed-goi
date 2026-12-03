@@ -1,6 +1,6 @@
 id = "goi"
 name = "Goi"
-version = "0.1.4"
+version = "0.1.5"
 schema_version = 1
 description = "Goi design file (.goi) support: syntax highlighting, diagnostics, completion, hover, references, rename, outline and go-to-definition."
 repository = "https://github.com/goi-gui/zed-goi"
@@ -10,7 +10,7 @@ capabilities = []
 
 [lib]
 kind = "Rust"
-version = "0.1.4"
+version = "0.1.5"
 
 # The language server is a Go binary, so it is not bundled: install it with
 #   go install github.com/goi-gui/goi/cmd/goipls@latest
@@ -24,4 +24,4 @@ languages = ["Goi"]
 [grammars.goi]
 repository = "https://github.com/goi-gui/zed-goi"
 path = "tree-sitter-goi"
-rev = "88e8d21162552440df49668d82572bfc66222b03"
+rev = "cc7a0399dec236e94eb693f6efe0522d5ac8293a"
