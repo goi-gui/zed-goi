@@ -41,8 +41,11 @@ types declared with `type Name struct` read as types too, and a fragment's
 `props { Title string }` block reads as its inputs. `if`, `else`, `for`,
 `range`, `switch`, `case`, `default`, `continue` and `break` are keywords; `nil`
 is the null literal that clears an inherited side or a size, and `parent` in a
-value is the enclosing element, shown as a namespace step. `formatf`, `t`,
-`len`, `cap`, `min` and `max` are builtins. A `!"…"!` block string is one token, so the
+value is the enclosing element, shown as a namespace step. `formatf`, `t`, `tn`,
+`tg`, `formatNumber`, `formatPercent`, `formatCurrency`, `formatDate`, `len`,
+`cap`, `min` and `max` are builtins; `in`/`out` take an enter/exit effect
+(`fade`, `fly`, `scale`, `slide`, `blur`) and `spring` is accepted as a
+transition or effect easing. A `!"…"!` block string is one token, so the
 document inside it is never read as code; a list (`[12, 18, 9]`), a
 `responsive { … }`, `state { … }` or `conditional { … }` block and a `rotate:` angle with its
 unit (`45deg`, `z 90deg`) each read as their own form.
@@ -65,6 +68,7 @@ the list cannot drift from what draws. `store.` and `props.` complete the
 declarations the file makes with their Go type, a declaration's type position
 completes Go's primitives and the declared types, an event property offers the
 handler calls it can use, a value position offers the Go builtins (`formatf`,
+`t`, `tn`, `tg`, `formatNumber`, `formatPercent`, `formatCurrency`, `formatDate`,
 `len`, `cap`, `min`, `max`), and `textDocument/formatting` lets Zed format on
 save with the same rules as `goifmt`. Inside a
 fragment instance — `Counter { … }` — it reads the imported file and completes
@@ -182,6 +186,6 @@ pin a `rev`. Then follow Zed's extension publishing steps.
 
 ## Keeping it in sync with the language
 
-The grammar mirrors `docs/SYNTAX.md`. If you add a literal form, an operator or
+The grammar mirrors `../docs/src/content/docs/syntax.md`. If you add a literal form, an operator or
 a declaration, update `grammar.js`, regenerate, and add a case to
 `test/corpus/basic.txt` so the next change cannot silently break highlighting.

@@ -287,6 +287,12 @@ module.exports = grammar({
     // same holds for a decoration's juxtaposed keywords.
     property: $ => choice(
       seq(
+        field('name', $.effect_property_name),
+        ':',
+        field('effect', $.effect),
+        optional(';'),
+      ),
+      seq(
         field('name', $.shadow_name),
         ':',
         field('shadow', $.shadow),
@@ -295,7 +301,7 @@ module.exports = grammar({
       seq(
         field('name', alias('decoration', $.decoration_name)),
         ':',
-        field('decoration', $.decoration),
+        field('decoration', choice(prec(2, $.decoration), $.value)),
         optional(';'),
       ),
       seq(
@@ -330,6 +336,8 @@ module.exports = grammar({
       ),
     ),
 
+    effect_property_name: _ => choice('in', 'out'),
+
     shadow_name: _ => token(prec(2, choice('shadow', 'subtitleShadow'))),
 
     scale_name: _ => token(prec(2, 'scale')),
@@ -361,7 +369,7 @@ module.exports = grammar({
       optional(field('delay', $.delay)),
     ),
 
-    timing_function: _ => choice('linear', 'ease', 'ease-in', 'ease-out', 'ease-in-out'),
+    timing_function: _ => choice('linear', 'ease', 'ease-in', 'ease-out', 'ease-in-out', 'spring'),
 
     delay: $ => seq(optional('-'), $.duration),
 
@@ -372,7 +380,7 @@ module.exports = grammar({
 
     decoration: $ => seq($.decoration_keyword, repeat($.decoration_keyword)),
 
-    decoration_keyword: _ => choice('none', 'underline', 'overline', 'line-through'),
+    decoration_keyword: _ => prec(2, choice('none', 'underline', 'overline', 'line-through')),
 
     rotate_name: _ => token(prec(2, 'rotate')),
 
@@ -470,6 +478,7 @@ module.exports = grammar({
       $.handler_call,
       $.reference,
       $.slot_ref,
+      alias($.contextual_keyword, $.identifier),
       $.identifier,
       $.map,
       $.parenthesized_expression,
@@ -496,7 +505,11 @@ module.exports = grammar({
 
     // formatf("%d items", count), len(rows), min(a, b) — a builtin call.
     builtin_call: $ => seq(
-      field('name', alias(choice('formatf', 't', 'len', 'cap', 'min', 'max'), $.builtin_name)),
+      field('name', alias(choice(
+        'formatf', 't', 'tn', 'tg',
+        'formatNumber', 'formatPercent', 'formatCurrency', 'formatDate',
+        'len', 'cap', 'min', 'max',
+      ), $.builtin_name)),
       '(',
       optional(seq(
         $.value,
@@ -524,6 +537,25 @@ module.exports = grammar({
       repeat1(seq('.', field('member', $.identifier))),
     )),
 
+    // fade { delay: 200ms duration: 200ms }, fly { x: 100 y: 100 } — the
+    // enter/exit effect value of `in` and `out`.
+    effect: $ => choice(
+      'none',
+      seq(
+        field('kind', alias($.identifier, $.effect_kind)),
+        '{',
+        repeat($.effect_entry),
+        '}',
+      ),
+    ),
+
+    effect_entry: $ => seq(
+      field('name', $.identifier),
+      ':',
+      field('value', $.value),
+      optional(','),
+    ),
+
     // { base: 16, md: 24 }
     map: $ => seq(
       '{',
@@ -547,7 +579,7 @@ module.exports = grammar({
     gradient: _ => token(seq(
       choice('linear-gradient', 'radial-gradient'),
       '(',
-      /[^()"\n]*/,
+      /(?:[^()"\n]|\([^()"\n]*\))*/,
       ')',
     )),
 
@@ -665,6 +697,10 @@ module.exports = grammar({
         /[0-9a-fA-F]{3}/,
       ),
     )),
+
+    // Words that also start a modifier or effect are still ordinary value
+    // identifiers when they appear alone (`id: state`, `decoration: … : none`).
+    contextual_keyword: _ => prec(1, choice('state', 'responsive', 'conditional', 'none')),
 
     identifier: _ => /[A-Za-z_][A-Za-z0-9_]*/,
 

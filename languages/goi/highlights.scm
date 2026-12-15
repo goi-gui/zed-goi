@@ -49,6 +49,12 @@
 (duration) @number
 (timing_function) @keyword
 
+;; in: fade { delay: 200ms duration: 200ms } — the effect name and parameters.
+(effect_property_name) @property
+(effect_kind) @keyword
+(effect_entry
+  name: (identifier) @property)
+
 ;; $children is a slot, not a value; $actions { ... } fills a named one and
 ;; len($actions) reads its size.
 (slot

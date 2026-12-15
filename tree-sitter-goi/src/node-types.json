@@ -308,6 +308,63 @@
     }
   },
   {
+    "type": "effect",
+    "named": true,
+    "fields": {
+      "kind": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "effect_kind",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "effect_entry",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "effect_entry",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "value",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "effect_property_name",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "element",
     "named": true,
     "fields": {
@@ -578,6 +635,11 @@
         }
       ]
     }
+  },
+  {
+    "type": "identifier",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "if_block",
@@ -883,6 +945,20 @@
           {
             "type": "decoration",
             "named": true
+          },
+          {
+            "type": "value",
+            "named": true
+          }
+        ]
+      },
+      "effect": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "effect",
+            "named": true
           }
         ]
       },
@@ -892,6 +968,10 @@
         "types": [
           {
             "type": "decoration_name",
+            "named": true
+          },
+          {
+            "type": "effect_property_name",
             "named": true
           },
           {
@@ -1818,6 +1898,10 @@
     "named": false
   },
   {
+    "type": "effect_kind",
+    "named": true
+  },
+  {
     "type": "element_name",
     "named": true
   },
@@ -1870,15 +1954,15 @@
     "named": true
   },
   {
-    "type": "identifier",
-    "named": true
-  },
-  {
     "type": "if",
     "named": false
   },
   {
     "type": "import",
+    "named": false
+  },
+  {
+    "type": "in",
     "named": false
   },
   {
@@ -1908,6 +1992,10 @@
   {
     "type": "number",
     "named": true
+  },
+  {
+    "type": "out",
+    "named": false
   },
   {
     "type": "overline",
@@ -1952,6 +2040,10 @@
   {
     "type": "shadow_number",
     "named": true
+  },
+  {
+    "type": "spring",
+    "named": false
   },
   {
     "type": "state",

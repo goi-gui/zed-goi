@@ -1,0 +1,203 @@
+==================
+Effects, current builtins and contextual values
+==================
+
+Window {
+	Column {
+		in: fade {
+			delay: 200ms
+			duration: 200ms
+			easing: spring
+		}
+		out: none
+		id: state
+		Text {
+			text: formatNumber(tn("cart.items", 2), 1)
+			transition: width 400ms spring
+		}
+		Text {
+			decoration: app.dark ? "line-through" : none
+		}
+		Rectangle {
+			background: linear-gradient(90deg, rgba(1, 2, 3, 1) 0%, #fff 100%)
+		}
+	}
+}
+
+---
+
+(source_file
+  (element
+    (element_name)
+    (element
+      (element_name)
+      (property
+        (effect_property_name)
+        (effect
+          (effect_kind)
+          (effect_entry
+            (identifier)
+            (value
+              (or_expression
+                (and_expression
+                  (equality_expression
+                    (comparison_expression
+                      (sum_expression
+                        (term_expression
+                          (unary_expression
+                            (primary
+                              (duration)))))))))))
+          (effect_entry
+            (identifier)
+            (value
+              (or_expression
+                (and_expression
+                  (equality_expression
+                    (comparison_expression
+                      (sum_expression
+                        (term_expression
+                          (unary_expression
+                            (primary
+                              (duration)))))))))))
+          (effect_entry
+            (identifier)
+            (value
+              (or_expression
+                (and_expression
+                  (equality_expression
+                    (comparison_expression
+                      (sum_expression
+                        (term_expression
+                          (unary_expression
+                            (primary
+                              (identifier)))))))))))))
+      (property
+        (effect_property_name)
+        (effect))
+      (property
+        (identifier)
+        (value
+          (or_expression
+            (and_expression
+              (equality_expression
+                (comparison_expression
+                  (sum_expression
+                    (term_expression
+                      (unary_expression
+                        (primary
+                          (identifier)))))))))))
+      (element
+        (element_name)
+        (property
+          (identifier)
+          (value
+            (or_expression
+              (and_expression
+                (equality_expression
+                  (comparison_expression
+                    (sum_expression
+                      (term_expression
+                        (unary_expression
+                          (primary
+                            (builtin_call
+                              (builtin_name)
+                              (value
+                                (or_expression
+                                  (and_expression
+                                    (equality_expression
+                                      (comparison_expression
+                                        (sum_expression
+                                          (term_expression
+                                            (unary_expression
+                                              (primary
+                                                (builtin_call
+                                                  (builtin_name)
+                                                  (value
+                                                    (or_expression
+                                                      (and_expression
+                                                        (equality_expression
+                                                          (comparison_expression
+                                                            (sum_expression
+                                                              (term_expression
+                                                                (unary_expression
+                                                                  (primary
+                                                                    (string))))))))))
+                                                  (value
+                                                    (or_expression
+                                                      (and_expression
+                                                        (equality_expression
+                                                          (comparison_expression
+                                                            (sum_expression
+                                                              (term_expression
+                                                                (unary_expression
+                                                                  (primary
+                                                                    (number))))))))))))))))))))
+                              (value
+                                (or_expression
+                                  (and_expression
+                                    (equality_expression
+                                      (comparison_expression
+                                        (sum_expression
+                                          (term_expression
+                                            (unary_expression
+                                              (primary
+                                                (number)))))))))))))))))))))
+        (property
+          (transition_name)
+          (transition
+            (transition_entry
+              (transition_property)
+              (duration)
+              (timing_function)))))
+      (element
+        (element_name)
+        (property
+          (decoration_name)
+          (value
+            (or_expression
+              (and_expression
+                (equality_expression
+                  (comparison_expression
+                    (sum_expression
+                      (term_expression
+                        (unary_expression
+                          (primary
+                            (reference
+                              (identifier)
+                              (identifier))))))))))
+            (conditional_question)
+            (value
+              (or_expression
+                (and_expression
+                  (equality_expression
+                    (comparison_expression
+                      (sum_expression
+                        (term_expression
+                          (unary_expression
+                            (primary
+                              (string))))))))))
+            (conditional_colon)
+            (value
+              (or_expression
+                (and_expression
+                  (equality_expression
+                    (comparison_expression
+                      (sum_expression
+                        (term_expression
+                          (unary_expression
+                            (primary
+                              (identifier)))))))))))))
+      (element
+        (element_name)
+        (property
+          (identifier)
+          (value
+            (or_expression
+              (and_expression
+                (equality_expression
+                  (comparison_expression
+                    (sum_expression
+                      (term_expression
+                        (unary_expression
+                          (primary
+                            (gradient)))))))))))))))
