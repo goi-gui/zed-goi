@@ -2,6 +2,7 @@
 name = "goi"
 version = "0.43.1"
 edition = "2021"
+license = "MIT"
 
 [lib]
 crate-type = ["cdylib"]
