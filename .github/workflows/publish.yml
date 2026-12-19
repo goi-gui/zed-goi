@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: publish-${{ inputs.tag || github.ref }}
+  group: publish-zed-registry
   cancel-in-progress: false
 
 env:
@@ -127,6 +127,7 @@ jobs:
           if [ -z "$existing" ]; then
             gh pr create --repo "$REGISTRY_UPSTREAM" --base main --head "${login}:${branch}" --title "$title" --body "$body"
           else
-            gh pr edit "$existing" --repo "$REGISTRY_UPSTREAM" --title "$title" --body "$body"
-            echo "Updated PR #${existing}"
+            updated="$(gh api -X PATCH "repos/${REGISTRY_UPSTREAM}/pulls/${existing}" -f title="$title" -f body="$body" --jq .number)"
+            echo "Updated PR #${updated}"
           fi
+

@@ -26,7 +26,6 @@ Using VS Code or VSCodium? Install the [goi extension](https://marketplace.visua
 | Auto-import a sibling fragment and path completion (`goi://` and relative) | `cmd/goipls` completion + quick fix |
 | Wrap the component at the caret in a new one | `cmd/goipls` code action |
 | Window chrome docs (`barIcons`, `disableResize`, `fullscreen`, size limits) | `cmd/goipls` |
-| `.goi` file icon | `icons/` + `icon_themes/goi.json` |
 
 An import may name its alias first (`import Sidebar "./Sidebar.goi"`) or leave
 it to the file (`import "goi://ui/Sidebar.goi"`), element
@@ -101,17 +100,6 @@ name: the caret waits there, so typing `Row` or `Card` names the wrapper.
 Selecting several components wraps the run together. A client without snippet
 edits gets a literal `Column` instead. The window itself is not offered.
 
-## File icon
-
-Zed draws file icons from icon themes, so the logo ships as a one-icon theme that
-inherits every other icon from Zed's default. Select it once in `settings.json`:
-
-```json
-{
-  "icon_theme": "Goi"
-}
-```
-
 ## Language server
 
 The server is a Go binary, so it is not bundled with the extension. Install it
@@ -145,8 +133,6 @@ a stdio server can use it.
 ├── extension.toml           # extension manifest: grammar + language server
 ├── src/lib.rs               # starts goipls from PATH; no other commands
 ├── languages/goi/           # language config and tree-sitter queries
-├── icons/goi.svg            # file icon for .goi
-├── icon_themes/goi.json     # registers that icon for the "goi" suffix
 └── tree-sitter-goi/         # the grammar (grammar.js + generated src/parser.c)
 ```
 
