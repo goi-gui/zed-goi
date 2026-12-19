@@ -133,12 +133,19 @@
   "." @punctuation.delimiter
   member: (identifier) @property)
 
-;; props.title, store.Auth.rows, app.dark and window.width read a namespace.
+;; props.title, store.Auth.rows, app.dark, window.width, router.push and
+;; parent.width read a namespace.
 (reference
   object: (identifier) @namespace
   "." @punctuation.delimiter
   member: (identifier) @property
-  (#match? @namespace "^(props|store|app|window|parent)$"))
+  (#match? @namespace "^(props|store|app|window|parent|router)$"))
+
+;; router.back passed as a handler is a Router action, not a property.
+(reference
+  object: (identifier) @namespace
+  member: (identifier) @function.method
+  (#match? @namespace "^router$"))
 
 ;; A colour role after theme. or customColor. reads as a constant, like a bare
 ;; role does.
@@ -159,7 +166,7 @@
   function: (reference
     object: (identifier) @namespace
     member: (identifier) @function.method)
-  (#match? @namespace "^store$"))
+  (#match? @namespace "^(store|router)$"))
 
 ;; Enum and colour-role names: `filled`, `primary`, `dark_mode`.
 (primary

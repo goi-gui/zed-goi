@@ -9,21 +9,23 @@ Using VS Code or VSCodium? Install the [goi extension](https://marketplace.visua
 
 | Feature | Source |
 |---|---|
-| Highlighting | `languages/goi/highlights.scm` |
+| Highlighting, with Go injected into `setup` blocks | `languages/goi/highlights.scm`, `languages/goi/injections.scm` |
 | Bracket matching (and rainbow brackets) | `languages/goi/brackets.scm` |
 | Indent after `{` | `languages/goi/indents.scm` |
 | Outline panel (Window › Column › Card › …) | `languages/goi/outline.scm` |
 | Language name, `.goi` suffix, `//` comments | `languages/goi/config.toml` |
 | Diagnostics, completion, hover, go-to-definition, find references, rename, document highlight | `cmd/goipls` |
+| Setup names, store access and Go completion/type errors inside `setup` and inline handlers, with navigation from design uses | `cmd/goipls` |
 | `parent` hover and definition, `nil` and parent-chain highlighting | `cmd/goipls` + `languages/goi/highlights.scm` |
 | Element state reads (`parent.state.hover`, `id.state.focus`) | `cmd/goipls` + `languages/goi/highlights.scm` |
 | `focusable` on any element, group focus with `parent.state.focus` | `cmd/goipls` |
 | Import links that open the fragment | `cmd/goipls` document links |
 | Icon name completion (Material Symbols) | `cmd/goipls` + `internal/text` |
-| `app.` / `window.` global completion | `cmd/goipls` |
-| Auto-import a sibling fragment | `cmd/goipls` completion + quick fix |
+| `app.` / `window.` / `router.` / `store.App.` / `props.` completion | `cmd/goipls` |
+| Router action completion and hover (`router.push`, `router.replaceAll`, `router.back`, …) | `cmd/goipls` + `languages/goi/highlights.scm` |
+| Auto-import a sibling fragment and path completion (`goi://` and relative) | `cmd/goipls` completion + quick fix |
 | Wrap the component at the caret in a new one | `cmd/goipls` code action |
-| Window chrome docs (`disableResize`, `fullscreen`, size limits) | `cmd/goipls` |
+| Window chrome docs (`barIcons`, `disableResize`, `fullscreen`, size limits) | `cmd/goipls` |
 | `.goi` file icon | `icons/` + `icon_themes/goi.json` |
 
 An import may name its alias first (`import Sidebar "./Sidebar.goi"`) or leave
@@ -41,14 +43,21 @@ types declared with `type Name struct` read as types too, and a fragment's
 `props { Title string }` block reads as its inputs. `if`, `else`, `for`,
 `range`, `switch`, `case`, `default`, `continue` and `break` are keywords; `nil`
 is the null literal that clears an inherited side or a size, and `parent` in a
-value is the enclosing element, shown as a namespace step. `formatf`, `t`, `tn`,
-`tg`, `formatNumber`, `formatPercent`, `formatCurrency`, `formatDate`, `len`,
-`cap`, `min` and `max` are builtins; `in`/`out` take an enter/exit effect
-(`fade`, `fly`, `scale`, `slide`, `blur`) and `spring` is accepted as a
-transition or effect easing. A `!"…"!` block string is one token, so the
-document inside it is never read as code; a list (`[12, 18, 9]`), a
-`responsive { … }`, `state { … }` or `conditional { … }` block and a `rotate:` angle with its
-unit (`45deg`, `z 90deg`) each read as their own form.
+value is the enclosing element, shown as a namespace step. `router` is the
+window's navigation handle: `router.push("/users")`, `router.replaceAll("/")`
+and the other Router actions complete and hover in setup functions and inline
+handlers, while `router.back` can be passed as a handler directly. `formatf`,
+`t`, `tn`, `tg`, `formatNumber`, `formatPercent`, `formatCurrency`,
+`formatDate`, `len`, `cap`, `min` and `max` are builtins; `in`/`out` take an
+enter/exit effect (`fade`, `fly`, `scale`, `slide`, `blur`) and `spring` is
+accepted as a transition or effect easing. A `!"…"!` block string is one token,
+so the document inside it is never read as code; a list (`[12, 18, 9]`), a
+`responsive { … }`, `state { … }` or `conditional { … }` block and a `rotate:`
+angle with its unit (`45deg`, `z 90deg`) each read as their own form. Current
+elements include `Router`/`Route`, `DrawerWrapper` with `$leading`/`$trailing`
+slots, and the newer input, container, navigation, media and chart components;
+the language server validates and completes their properties from the same
+schema the runtime uses.
 
 Hover explains a `parent` step too, `F12` lands on the element or the property
 it reads, and an id can be found, renamed or highlighted across the open file.
@@ -106,14 +115,22 @@ inherits every other icon from Zed's default. Select it once in `settings.json`:
 ## Language server
 
 The server is a Go binary, so it is not bundled with the extension. Install it
-once and keep it on `PATH` (`~/.local/bin` is fine):
+once and keep it on `PATH`:
+
+```sh
+goi setup
+```
+
+`goi setup` installs `goipls`, `goifmt` and the `goi` CLI together. If only the
+server is wanted:
 
 ```sh
 go install github.com/goi-gui/goi/cmd/goipls@latest
 ```
 
-The module lives in a private repository, so set `GOPRIVATE=github.com/goi-gui/*`
-(and have a git credential for it) before installing.
+`goipls` is the same parser and schema the runtime uses, so diagnostics,
+completion, hover, formatting and navigation follow the current language. The
+module is public, so no `GOPRIVATE` or credentials are needed.
 
 If Zed shows "goipls not found on PATH" in the language server menu, that
 command has not run or its directory is not on `PATH`. Restart the server from
@@ -180,9 +197,17 @@ install with `compiling grammar 'goi'`.
 
 ## Publishing
 
-Replace the `file://` repository in `extension.toml` with a real git URL that
-contains the grammar at the top level (or add `path = "…"` inside that repo) and
-pin a `rev`. Then follow Zed's extension publishing steps.
+Bump `version` in `Cargo.toml` and both `version` fields in `extension.toml` to
+the goi release the extension follows (it tracks the goi version, like the VS
+Code extension) in the same commit as the extension change. Commit the updated
+grammar and queries, then pin `grammars.goi.rev` in `extension.toml` to the
+commit that contains `tree-sitter-goi` (the current repository URL is already
+the published one). Push a `vX.Y.Z` tag to run the `Publish` workflow: it
+builds and tests the extension, then opens or updates the registry PR against
+`zed-industries/extensions` from the `ksckaan1/extensions` fork. The workflow
+needs a `ZED_REGISTRY_TOKEN` repository secret with write access to that fork
+(and permission to open PRs upstream). Follow Zed's extension publishing steps
+from that commit.
 
 ## Keeping it in sync with the language
 

@@ -1,0 +1,122 @@
+name: Publish
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish (for example v0.43.1)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ inputs.tag || github.ref }}
+  cancel-in-progress: false
+
+env:
+  REGISTRY_UPSTREAM: zed-industries/extensions
+  REGISTRY_FORK: ksckaan1/extensions
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout release tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check tag matches manifest versions
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          version="${TAG#v}"
+          python3 - "$version" <<'PY'
+          import sys
+          import tomllib
+
+          version = sys.argv[1]
+          ext = tomllib.load(open("extension.toml", "rb"))
+          cargo = tomllib.load(open("Cargo.toml", "rb"))
+          versions = [
+              ext.get("version"),
+              ext.get("lib", {}).get("version"),
+              cargo.get("package", {}).get("version"),
+          ]
+          if any(v != version for v in versions):
+              sys.exit(f"tag v{version} does not match manifest versions {versions}")
+          print(f"Goi extension version {version}")
+          PY
+          echo "VERSION=${version}" >> "$GITHUB_ENV"
+
+      - name: Build extension
+        run: |
+          rustup target add wasm32-wasip2
+          cargo build --release --target wasm32-wasip2
+
+      - name: Check queries
+        run: python3 check-queries.py
+
+      - name: Test grammar
+        run: |
+          cd tree-sitter-goi
+          npm install --no-audit --no-fund --no-package-lock
+          npx --no-install tree-sitter test
+
+      - name: Open or update registry PR
+        env:
+          GH_TOKEN: ${{ secrets.ZED_REGISTRY_TOKEN }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "::error::ZED_REGISTRY_TOKEN is not configured"
+            exit 1
+          fi
+          commit="$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)"
+          gh auth setup-git
+          gh repo sync "$REGISTRY_FORK" --source "$REGISTRY_UPSTREAM" --branch main --force
+          rm -rf registry
+          git clone --depth 1 "https://github.com/${REGISTRY_FORK}.git" registry
+          cd registry
+          login="$(gh api user --jq .login)"
+          user_id="$(gh api user --jq .id)"
+          branch="goi-v${VERSION}"
+          git checkout -B "$branch"
+          python3 "$GITHUB_WORKSPACE/.github/scripts/update-registry.py" . "$VERSION" "$commit"
+          git update-index --add --cacheinfo "160000,${commit},extensions/goi"
+          git add .gitmodules extensions.toml
+          if git diff --cached --quiet; then
+            echo "Registry already has goi v${VERSION} at ${commit}."
+            exit 0
+          fi
+          git config user.name "$login"
+          git config user.email "${user_id}+${login}@users.noreply.github.com"
+          git commit -m "Update goi to v${VERSION}"
+          git push --force -u origin "$branch"
+          existing="$(gh api "repos/${REGISTRY_UPSTREAM}/pulls?head=${login}:${branch}&state=open" --jq '.[0].number // empty')"
+          title="Update goi to v${VERSION}"
+          body="Bumps the goi extension to v${VERSION}.
+
+          Release: https://github.com/goi-gui/zed-goi/releases/tag/${TAG}"
+          if [ -z "$existing" ]; then
+            gh pr create --repo "$REGISTRY_UPSTREAM" --base main --head "${login}:${branch}" --title "$title" --body "$body"
+          else
+            gh pr edit "$existing" --repo "$REGISTRY_UPSTREAM" --title "$title" --body "$body"
+            echo "Updated PR #${existing}"
+          fi

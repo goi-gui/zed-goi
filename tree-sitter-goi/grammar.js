@@ -153,37 +153,6 @@ module.exports = grammar({
     // slash of a division. Braces, quotes and backticks are handled above.
     go_token: _ => token(prec(-1, /[^{}"'`]+/)),
 
-    // setup { var name = "Kaan"; func greet() string { ... } }
-    // The body is Go source. The grammar keeps it balanced; injections.scm
-    // asks Zed's Go grammar to highlight the body.
-    setup_block: $ => seq(
-      'setup',
-      '{',
-      optional(field('body', $.go_content)),
-      '}',
-    ),
-
-    go_content: $ => repeat1(choice(
-      $.go_brace,
-      $.go_string,
-      $.go_raw_string,
-      $.go_rune,
-      $.go_line_comment,
-      $.go_block_comment,
-      $.go_token,
-    )),
-
-    go_brace: $ => seq('{', optional($.go_content), '}'),
-
-    go_string: _ => token(prec(2, /"(?:[^"\\\n]|\\.)*"/)),
-    go_raw_string: _ => token(prec(2, /`[^`]*`/)),
-    go_rune: _ => token(prec(2, /'(?:[^'\\\n]|\\.)*'/)),
-    go_line_comment: _ => token(prec(3, /\/\/[^\n]*/)),
-    go_block_comment: _ => token(prec(3, /\/\*[^*]*\*+([^/*][^*]*\*+)*\//)),
-    // Everything else, including operators and the slash of a division.
-    // Braces, quotes and backticks are handled above.
-    go_token: _ => token(prec(-1, /[^{}"'`]+/)),
-
     // import "./Sidebar.goi"
     // import Sidebar "./Sidebar.goi" — the alias first, as in Go; it may also
     // be left out, and the path's base name becomes the element name.
