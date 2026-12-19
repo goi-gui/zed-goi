@@ -90,14 +90,24 @@ jobs:
           fi
           commit="$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)"
           gh auth setup-git
-          gh repo sync "$REGISTRY_FORK" --source "$REGISTRY_UPSTREAM" --branch main --force
-          rm -rf registry
-          git clone --depth 1 "https://github.com/${REGISTRY_FORK}.git" registry
-          cd registry
           login="$(gh api user --jq .login)"
+          if [ "$login" != "${REGISTRY_FORK%%/*}" ]; then
+            echo "::error::ZED_REGISTRY_TOKEN belongs to ${login}, but the fork is ${REGISTRY_FORK}"
+            exit 1
+          fi
+          if [ "$(gh api "repos/${REGISTRY_FORK}" --jq '.permissions.push')" != "true" ]; then
+            echo "::error::ZED_REGISTRY_TOKEN cannot push to ${REGISTRY_FORK}; use a classic PAT with repo scope"
+            exit 1
+          fi
+          rm -rf registry
+          git init -q registry
+          cd registry
+          git remote add origin "https://github.com/${REGISTRY_FORK}.git"
+          git remote add upstream "https://github.com/${REGISTRY_UPSTREAM}.git"
+          git fetch --depth 1 upstream main
           user_id="$(gh api user --jq .id)"
           branch="goi-v${VERSION}"
-          git checkout -B "$branch"
+          git checkout -b "$branch" FETCH_HEAD
           python3 "$GITHUB_WORKSPACE/.github/scripts/update-registry.py" . "$VERSION" "$commit"
           git update-index --add --cacheinfo "160000,${commit},extensions/goi"
           git add .gitmodules extensions.toml
