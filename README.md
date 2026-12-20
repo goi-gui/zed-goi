@@ -22,6 +22,7 @@ Using VS Code or VSCodium? Install the [goi extension](https://marketplace.visua
 | Import links that open the fragment | `cmd/goipls` document links |
 | Icon name completion (Material Symbols) | `cmd/goipls` + `internal/text` |
 | `app.` / `window.` / `router.` / `store.App.` / `props.` completion | `cmd/goipls` |
+| Palette commands declared as `Command` children (`run` highlighted as an event) | `cmd/goipls` + `languages/goi/highlights.scm` |
 | Router action completion and hover (`router.push`, `router.replaceAll`, `router.back`, …) | `cmd/goipls` + `languages/goi/highlights.scm` |
 | Auto-import a sibling fragment and path completion (`goi://` and relative) | `cmd/goipls` completion + quick fix |
 | Wrap the component at the caret in a new one | `cmd/goipls` code action |
@@ -54,7 +55,8 @@ so the document inside it is never read as code; a list (`[12, 18, 9]`), a
 `responsive { … }`, `state { … }` or `conditional { … }` block and a `rotate:`
 angle with its unit (`45deg`, `z 90deg`) each read as their own form. Current
 elements include `Router`/`Route`, `DrawerWrapper` with `$leading`/`$trailing`
-slots, and the newer input, container, navigation, media and chart components;
+slots, `CommandPalette` with its `Command` children and their `run` handler, and
+the newer input, container, navigation, media and chart components;
 the language server validates and completes their properties from the same
 schema the runtime uses.
 
@@ -198,5 +200,5 @@ from that commit.
 ## Keeping it in sync with the language
 
 The grammar mirrors `../docs/src/content/docs/syntax.md`. If you add a literal form, an operator or
-a declaration, update `grammar.js`, regenerate, and add a case to
-`test/corpus/basic.txt` so the next change cannot silently break highlighting.
+a declaration, update `grammar.js`, regenerate, and add a case to a corpus file
+under `test/corpus/` so the next change cannot silently break highlighting.
