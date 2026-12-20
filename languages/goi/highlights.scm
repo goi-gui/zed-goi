@@ -114,10 +114,10 @@
 (declaration
   name: (identifier) @property)
 
-;; Event properties (`onClick`, `onChange`) call Go handlers.
+;; Event properties (`onClick`, `onChange`, a Command's `run`) call Go handlers.
 ((property
   name: (identifier) @function.method)
-  (#match? @function.method "^on[A-Z]"))
+  (#match? @function.method "^(on[A-Z]|run)$"))
 
 (map_entry
   name: (identifier) @attribute)

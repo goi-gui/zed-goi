@@ -1,0 +1,125 @@
+==================
+Palette commands, variadic handlers and indexes
+==================
+
+CommandPalette {
+	Command {
+		id: settings
+		label: "Open settings"
+		run: func(xs ...string) { store.App.open(xs) }
+	}
+	Command {
+		label: "Home"
+		run: store.App.home
+	}
+	Text { text: items[0]-1 }
+}
+
+---
+
+(source_file
+  (element
+    (element_name)
+    (element
+      (element_name)
+      (property
+        (identifier)
+        (value
+          (or_expression
+            (and_expression
+              (equality_expression
+                (comparison_expression
+                  (sum_expression
+                    (term_expression
+                      (unary_expression
+                        (primary
+                          (identifier)))))))))))
+      (property
+        (identifier)
+        (value
+          (or_expression
+            (and_expression
+              (equality_expression
+                (comparison_expression
+                  (sum_expression
+                    (term_expression
+                      (unary_expression
+                        (primary
+                          (string)))))))))))
+      (property
+        (identifier)
+        (value
+          (or_expression
+            (and_expression
+              (equality_expression
+                (comparison_expression
+                  (sum_expression
+                    (term_expression
+                      (unary_expression
+                        (primary
+                          (func_literal
+                            (func_parameter
+                              (identifier)
+                              (type
+                                (type_name
+                                  (identifier))))
+                            (go_content
+                              (go_token))))))))))))))
+    (element
+      (element_name)
+      (property
+        (identifier)
+        (value
+          (or_expression
+            (and_expression
+              (equality_expression
+                (comparison_expression
+                  (sum_expression
+                    (term_expression
+                      (unary_expression
+                        (primary
+                          (string)))))))))))
+      (property
+        (identifier)
+        (value
+          (or_expression
+            (and_expression
+              (equality_expression
+                (comparison_expression
+                  (sum_expression
+                    (term_expression
+                      (unary_expression
+                        (primary
+                          (reference
+                            (identifier)
+                            (identifier)
+                            (identifier)))))))))))))
+    (element
+      (element_name)
+      (property
+        (identifier)
+        (value
+          (or_expression
+            (and_expression
+              (equality_expression
+                (comparison_expression
+                  (sum_expression
+                    (term_expression
+                      (unary_expression
+                        (primary
+                          (index_expression
+                            (identifier)
+                            (value
+                              (or_expression
+                                (and_expression
+                                  (equality_expression
+                                    (comparison_expression
+                                      (sum_expression
+                                        (term_expression
+                                          (unary_expression
+                                            (primary
+                                              (number))))))))))))))
+                    (term_expression
+                      (unary_expression
+                        (primary
+                          (number))))))))))))))

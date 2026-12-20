@@ -25,7 +25,7 @@ module.exports = grammar({
   // A layer with two numbers could still take the next number as its blur, so
   // the ambiguity between blur, spread and the end of the layer is declared and
   // left to the GLR parser.
-  conflicts: $ => [[$.shadow_layer], [$.primary, $.percentage]],
+  conflicts: $ => [[$.shadow_layer], [$.primary, $.percentage], [$.primary, $.index_expression]],
 
   rules: {
     source_file: $ => seq(
@@ -102,6 +102,7 @@ module.exports = grammar({
 
     func_parameter: $ => seq(
       field('name', $.identifier),
+      optional('...'),
       field('type', $.type),
     ),
 
@@ -445,12 +446,26 @@ module.exports = grammar({
       $.null,
       $.color,
       $.handler_call,
+      $.index_expression,
       $.reference,
       $.slot_ref,
       alias($.contextual_keyword, $.identifier),
       $.identifier,
       $.map,
       $.parenthesized_expression,
+    ),
+
+    // items[0], map[key], map[key][0] — read one entry of a list or map.
+    index_expression: $ => seq(
+      field('base', choice(
+        $.reference,
+        $.index_expression,
+        alias($.contextual_keyword, $.identifier),
+        $.identifier,
+      )),
+      '[',
+      field('index', $.value),
+      ']',
     ),
 
     parenthesized_expression: $ => seq('(', $.value, ')'),
