@@ -46,7 +46,9 @@ is the null literal that clears an inherited side or a size, and `parent` in a
 value is the enclosing element, shown as a namespace step. `router` is the
 window's navigation handle: `router.push("/users")`, `router.replaceAll("/")`
 and the other Router actions complete and hover in setup functions and inline
-handlers, while `router.back` can be passed as a handler directly. `formatf`,
+handlers, while `router.back` can be passed as a handler directly and
+`router.param("id")` / `router.query("tab")` read the active route's captures and
+query. `formatf`,
 `t`, `tn`, `tg`, `formatNumber`, `formatPercent`, `formatCurrency`,
 `formatDate`, `len`, `cap`, `min` and `max` are builtins; `in`/`out` take an
 enter/exit effect (`fade`, `fly`, `scale`, `slide`, `blur`) and `spring` is
@@ -55,8 +57,9 @@ so the document inside it is never read as code; a list (`[12, 18, 9]`), a
 `responsive { … }`, `state { … }` or `conditional { … }` block and a `rotate:`
 angle with its unit (`45deg`, `z 90deg`) each read as their own form. Current
 elements include `Router`/`Route`, `DrawerWrapper` with `$leading`/`$trailing`
-slots, `CommandPalette` with its `Command` children and their `run` handler, and
-the newer input, container, navigation, media and chart components;
+slots, `CommandPalette` with its `Command` children and their `run` handler,
+`Kbd` with its `keys` shortcut, and the newer input, container, navigation,
+media and chart components;
 the language server validates and completes their properties from the same
 schema the runtime uses.
 
