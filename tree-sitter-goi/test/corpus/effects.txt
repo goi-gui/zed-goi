@@ -99,8 +99,8 @@ Window {
                       (term_expression
                         (unary_expression
                           (primary
-                            (builtin_call
-                              (builtin_name)
+                            (setup_call
+                              (identifier)
                               (value
                                 (or_expression
                                   (and_expression
@@ -110,8 +110,8 @@ Window {
                                           (term_expression
                                             (unary_expression
                                               (primary
-                                                (builtin_call
-                                                  (builtin_name)
+                                                (setup_call
+                                                  (identifier)
                                                   (value
                                                     (or_expression
                                                       (and_expression

@@ -90,12 +90,14 @@
 (type_name) @type
 
 ;; greet(name), reset() — a setup function called from a value or event.
-(setup_call
+((setup_call
   name: (identifier) @function.call)
+  (#not-match? @function.call "^(formatf|t|tn|tg|formatNumber|formatPercent|formatCurrency|formatDate|len|cap|min|max)$"))
 
-;; A builtin call reads as a function.
-(builtin_call
-  name: (builtin_name) @function.builtin)
+;; A builtin call reads as a builtin function.
+((setup_call
+  name: (identifier) @function.builtin)
+  (#match? @function.builtin "^(formatf|t|tn|tg|formatNumber|formatPercent|formatCurrency|formatDate|len|cap|min|max)$"))
 
 (conditional_question) @operator
 (conditional_colon) @operator

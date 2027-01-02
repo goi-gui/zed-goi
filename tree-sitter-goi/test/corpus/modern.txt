@@ -342,3 +342,116 @@ Window {
           (number)
           (number)
           (angle))))))
+
+==================
+Builtin names are ordinary identifiers
+==================
+
+Window {
+	for t := range store.App.rows {
+		Text { text: t.title }
+	}
+	Text { text: min }
+	Text { text: formatf("%d", len(store.App.rows)) }
+}
+
+---
+
+(source_file
+  (element
+    (element_name)
+    (for_block
+      (identifier)
+      (value
+        (or_expression
+          (and_expression
+            (equality_expression
+              (comparison_expression
+                (sum_expression
+                  (term_expression
+                    (unary_expression
+                      (primary
+                        (reference
+                          (identifier)
+                          (identifier)
+                          (identifier)))))))))))
+      (block_body
+        (element
+          (element_name)
+          (property
+            (identifier)
+            (value
+              (or_expression
+                (and_expression
+                  (equality_expression
+                    (comparison_expression
+                      (sum_expression
+                        (term_expression
+                          (unary_expression
+                            (primary
+                              (reference
+                                (identifier)
+                                (identifier)))))))))))))))
+    (element
+      (element_name)
+      (property
+        (identifier)
+        (value
+          (or_expression
+            (and_expression
+              (equality_expression
+                (comparison_expression
+                  (sum_expression
+                    (term_expression
+                      (unary_expression
+                        (primary
+                          (identifier))))))))))))
+    (element
+      (element_name)
+      (property
+        (identifier)
+        (value
+          (or_expression
+            (and_expression
+              (equality_expression
+                (comparison_expression
+                  (sum_expression
+                    (term_expression
+                      (unary_expression
+                        (primary
+                          (setup_call
+                            (identifier)
+                            (value
+                              (or_expression
+                                (and_expression
+                                  (equality_expression
+                                    (comparison_expression
+                                      (sum_expression
+                                        (term_expression
+                                          (unary_expression
+                                            (primary
+                                              (string))))))))))
+                            (value
+                              (or_expression
+                                (and_expression
+                                  (equality_expression
+                                    (comparison_expression
+                                      (sum_expression
+                                        (term_expression
+                                          (unary_expression
+                                            (primary
+                                              (setup_call
+                                                (identifier)
+                                                (value
+                                                  (or_expression
+                                                    (and_expression
+                                                      (equality_expression
+                                                        (comparison_expression
+                                                          (sum_expression
+                                                            (term_expression
+                                                              (unary_expression
+                                                                (primary
+                                                                  (reference
+                                                                    (identifier)
+                                                                    (identifier)
+                                                                    (identifier)))))))))))))))))))))))))))))))))))

@@ -68,32 +68,6 @@
     "fields": {}
   },
   {
-    "type": "builtin_call",
-    "named": true,
-    "fields": {
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "builtin_name",
-            "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "value",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "case_clause",
     "named": true,
     "fields": {
@@ -891,10 +865,6 @@
         },
         {
           "type": "boolean",
-          "named": true
-        },
-        {
-          "type": "builtin_call",
           "named": true
         },
         {
@@ -1869,10 +1839,6 @@
   {
     "type": "break",
     "named": false
-  },
-  {
-    "type": "builtin_name",
-    "named": true
   },
   {
     "type": "case",

@@ -437,7 +437,6 @@ module.exports = grammar({
       $.list,
       $.modifier,
       $.func_literal,
-      $.builtin_call,
       $.setup_call,
       $.percentage,
       $.duration,
@@ -475,7 +474,10 @@ module.exports = grammar({
     // reading that continues.
     percentage: $ => seq($.number, alias('%', $.percent_sign)),
 
-    // greet(name), reset() — a bare call to a setup function.
+    // greet(name), reset() — a bare call to a setup function, or to a builtin
+    // such as formatf("%d items", count) or len(rows). Builtins are ordinary
+    // names here so a variable named `t` or `len` still reads as an identifier;
+    // the highlighting query marks the builtin names.
     setup_call: $ => prec(2, seq(
       field('name', $.identifier),
       '(',
@@ -486,22 +488,6 @@ module.exports = grammar({
       )),
       ')',
     )),
-
-    // formatf("%d items", count), len(rows), min(a, b) — a builtin call.
-    builtin_call: $ => seq(
-      field('name', alias(choice(
-        'formatf', 't', 'tn', 'tg',
-        'formatNumber', 'formatPercent', 'formatCurrency', 'formatDate',
-        'len', 'cap', 'min', 'max',
-      ), $.builtin_name)),
-      '(',
-      optional(seq(
-        $.value,
-        repeat(seq(',', $.value)),
-        optional(','),
-      )),
-      ')',
-    ),
 
     // store.Auth.onOpen(post.id), the value of an event property.
     handler_call: $ => prec(2, seq(

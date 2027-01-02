@@ -415,8 +415,8 @@ Column {
                     (term_expression
                       (unary_expression
                         (primary
-                          (builtin_call
-                            name: (builtin_name)
+                          (setup_call
+                            name: (identifier)
                             (value
                               condition: (or_expression
                                 (and_expression
@@ -671,8 +671,8 @@ Window {
                     (term_expression
                       (unary_expression
                         (primary
-                          (builtin_call
-                            (builtin_name)
+                          (setup_call
+                            (identifier)
                             (value
                               (or_expression
                                 (and_expression
